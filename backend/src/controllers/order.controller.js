@@ -108,17 +108,14 @@ const updateOrderStatus = async (req, res) => {
         }
       );
 
-      getIO().emit(
-  "order-status-updated",       
-  updatedOrder
-);
-
     if (!updatedOrder) {
       return res.status(404).json({
         success: false,
         message: "Order not found"
       });
     }
+
+    getIO().emit("order-status-updated", updatedOrder);
 
     res.status(200).json({
       success: true,

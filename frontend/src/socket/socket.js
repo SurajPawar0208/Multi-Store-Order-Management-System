@@ -1,5 +1,12 @@
 import { io } from "socket.io-client";
 
-const socket = io("http://localhost:5000");
+let socket;
 
-export default socket;
+const getSocket = () => {
+  if (!socket) {
+    socket = io("http://localhost:5000");
+  }
+  return socket;
+};
+
+export default getSocket;

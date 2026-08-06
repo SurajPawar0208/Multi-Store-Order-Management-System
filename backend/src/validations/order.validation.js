@@ -17,7 +17,8 @@ const updateStatusSchema = z.object({
   status: z.enum([
     "PLACED",
     "PREPARING",
-    "COMPLETED"
+    "COMPLETED",
+    "CANCELLED"
   ])
 });
 
