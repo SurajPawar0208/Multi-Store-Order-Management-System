@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:5000",
+  baseURL: "https://multi-store-order-management-system-bxrg.onrender.com",
 });
 
 export default api;
