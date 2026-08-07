@@ -16,28 +16,28 @@ const {
 
 const app = express();
 
-
 // ===============================
 // Database
 // ===============================
 
 connectDB();
 
-
 // ===============================
 // CORS
 // ===============================
 
 const allowedOrigins = [
-    "https://multi-store-order-management-system.vercel.app/",
+    "https://multi-store-order-management-system.vercel.app",
     process.env.FRONTEND_URL
 ].filter(Boolean);
+
+console.log("Allowed CORS origins:", allowedOrigins);
 
 app.use(
     cors({
         origin: function (origin, callback) {
 
-            // Allow requests without origin
+            // Allow requests without an Origin
             // (Postman, mobile apps, etc.)
             if (!origin) {
                 return callback(null, true);
@@ -46,6 +46,8 @@ app.use(
             if (allowedOrigins.includes(origin)) {
                 return callback(null, true);
             }
+
+            console.log("Blocked CORS origin:", origin);
 
             return callback(
                 new Error("Not allowed by CORS")
@@ -65,13 +67,11 @@ app.use(
     })
 );
 
-
 // ===============================
 // Middleware
 // ===============================
 
 app.use(express.json());
-
 
 // ===============================
 // Routes
@@ -79,16 +79,9 @@ app.use(express.json());
 
 app.use("/orders", orderRoutes);
 
-app.use(
-    "/analytics",
-    analyticsRoutes
-);
+app.use("/analytics", analyticsRoutes);
 
-app.use(
-    "/archive-orders",
-    archiveRoutes
-);
-
+app.use("/archive-orders", archiveRoutes);
 
 // ===============================
 // Root Route
@@ -100,20 +93,17 @@ app.get("/", (req, res) => {
     });
 });
 
-
 // ===============================
 // HTTP Server
 // ===============================
 
 const server = http.createServer(app);
 
-
 // ===============================
 // Socket.IO
 // ===============================
 
 initSocket(server);
-
 
 // ===============================
 // Start Server
