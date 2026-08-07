@@ -29,7 +29,7 @@ connectDB();
 // ===============================
 
 const allowedOrigins = [
-    "http://localhost:3000",
+    "https://multi-store-order-management-system.vercel.app/",
     process.env.FRONTEND_URL
 ].filter(Boolean);
 
